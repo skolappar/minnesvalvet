@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minnesvalvet</title>
+  <meta name="description" content="Håll det i huvudet: rutor som blinkar, sifferkoder, bilder som ändras och räknekedjor. Arbetsminne och minnesknep för åk 3–6, från lätt till kluring.">
+  <meta name="theme-color" content="#7a3a78">
+  <!-- The revision: raise both with every change that goes live; the start screen shows them (core.js) -->
+  <meta name="skolappar:version" content="1">
+  <meta name="skolappar:updated" content="2026-12-06">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: the stations (app.js fills them in) and, closed, the part for the adult -->
+    <section class="screen" id="home">
+      <h1>Minnesvalvet</h1>
+      <p class="lead">Hur mycket får plats i huvudet på en gång? Mer än du tror – om du kan knepen.</p>
+      <div class="stations" id="stations"></div>
+      <p class="note">Varje station börjar på nivå 1 (åk 3–4) och klättrar till nivå 2 (åk 5–6) och <b>Kluring</b>. Ledtrådarna är minnesknep i tre steg – klarar du dig utan får du en extra stjärna. Du startar själv och svarar i din egen takt.</p>
+      <p class="facts">Åk 3–6, svenska och matematik. En station tar ungefär fem minuter.</p>
+      <details class="adult">
+        <summary>För dig som är vuxen</summary>
+        <p><b>Lgr22, svenska åk 4–6:</b> ”Språkliga strategier för att minnas och lära, till exempel grafiska modeller och stödord.” (SV.4-6.4.1) <b>Matematik åk 4–6:</b> ”Metoder för beräkningar med naturliga tal […] vid överslagsräkning, huvudräkning och skriftlig beräkning.” (MA.4-6.1.7)</p>
+        <p><b>Vad appen tränar:</b> att hålla något i huvudet och göra något med det – och framför allt knepen som gör det lättare: sätta ord på det man ser, klumpa ihop, se en ordning som en figur, bära med sig bara det som behövs. Nivå 1 (åk 3–4): tre–fyra rutor, fyra–fem siffror, sex saker i bilden, kedjor i tre steg med plus och minus. Nivå 2 (åk 5–6): fem–sex rutor, sex–sju siffror, nio saker där två byter plats, kedjor i fyra steg med gånger. Kluringarna vänder på det som ska minnas: baklänges, i storleksordning, tre ändringar på en gång, kedjor i fem steg.</p>
+        <p><b>Vad den inte lovar:</b> ett ”bättre minne”. Forskningen ger inte stöd för att minnesträning i sig förs över till skolarbetet (Melby-Lervåg &amp; Hulme, 2013, <i>Developmental Psychology</i> 49). Det som går att ta med sig är knepen – därför är varje ledtråd och varje förklaring ett knep, inte ett svar.</p>
+        <p><b>Hur den fungerar:</b> barnet startar själv varje visning och svarar i sin egen takt; ingenting går på tid. Att titta en gång till kostar en stjärna men är alltid tillåtet, och efter en miss visas uppgiften igen utan kostnad. Två rätt i rad på första försöket ger nästa nivå; två missar visar svaret med förklaring, och uppgiften kommer tillbaka senare i omgången. Ljuden är bara stöd – allt fungerar med ljudet avstängt, och rätt och fel visas med ✓ och ✗, inte bara med färg.</p>
+        <p>Samma tänkande, tre appar: Mönsterverket (mönster och regler), Formlabbet (rumsuppfattning), <b>Minnesvalvet (arbetsminne)</b>.</p>
+        <p>Inga konton, ingen reklam, inga uppgifter om barn. Stjärnor, nivåer och ljudval sparas bara på den här enheten.</p>
+        <p>Version 1 · uppdaterad 2026-12-06</p>
+      </details>
+      <p class="version" id="version"></p>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="round.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
