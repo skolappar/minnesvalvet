@@ -103,7 +103,7 @@ function kodTask(level) {
 
 /* ---------- 3. Vad ändrades? – a picture that changes while it is hidden ---------- */
 const KINDS = ['cirkel', 'kvadrat', 'triangel', 'stjärna', 'romb', 'sexhörning'];
-const HUES = ['blå', 'orange', 'grön', 'lila', 'röd'];
+const HUES = ['blå', 'gul', 'grön', 'lila', 'orange'];
 const thingName = (t) => `${t.color} ${t.kind}`;
 function bildTask(level) {
   const cols = level === 3 ? 4 : 3; const rows = level === 1 ? 2 : 3; const n = cols * rows;

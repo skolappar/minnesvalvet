@@ -48,6 +48,7 @@ h2 { margin:0; font-size:1.5em; color:var(--brand); }
 .rung.k.on { background:var(--accent); border-color:var(--accent); }
 .ladder b { margin:0 .4em 0 .2em; }
 .dots { margin-left:auto; letter-spacing:.1em; font-weight:700; color:var(--brand); white-space:nowrap; }
+.dots .late { opacity:.5; }  /* klarad på andra försöket: en ljusare bock */
 
 /* the stage: what the task shows */
 .stage { background:#fff; border-radius:20px; padding:.7em; box-shadow:0 1px 8px #0001; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5em; min-width:0; }
@@ -90,7 +91,7 @@ h2 { margin:0; font-size:1.5em; color:var(--brand); }
 .count { font-size:.6em; opacity:.65; font-weight:600; }
 .done { font-size:1.2em; line-height:1.7; background:#fff; border-radius:20px; padding:1em; box-shadow:0 1px 8px #0001; }
 .done button { margin-top:.4em; }
-.learned { margin:.5em 0 0; font-size:.85em; line-height:1.5; background:var(--bg); border-radius:12px; padding:.6em .8em; }
+.learned { clear:both; margin:.5em 0 0; font-size:.85em; line-height:1.5; background:var(--bg); border-radius:12px; padding:.6em .8em; }
 .result-kotten { float:right; width:5.5em; height:auto; margin:0 0 .3em .6em; }
 
 /* the start screen's part for the adult: quiet, closed until someone opens it */

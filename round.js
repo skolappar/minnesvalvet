@@ -52,7 +52,7 @@ function thinkingApp({ id, stations, mixed }) {
     let task; let misses; let hints; let closed;
     const ladder = () => {
       const rung = (l) => `<span class="rung${l === S.level ? ' on' : ''}${l === 3 ? ' k' : ''}" aria-hidden="true">${l === 3 ? 'K' : l}</span>`;
-      const dots = Array.from({ length: s.n }, (_, k) => (S.marks[k] === 'ok' ? '✓' : S.marks[k] === 'late' ? '◐' : S.marks[k] === 'miss' ? '✗' : k === S.i ? '●' : '○')).join(' ');
+      const dots = Array.from({ length: s.n }, (_, k) => (S.marks[k] === 'ok' ? '✓' : S.marks[k] === 'late' ? '<span class="late">✓</span>' : S.marks[k] === 'miss' ? '✗' : k === S.i ? '●' : '○')).join(' ');
       $(sid + '-ladder').innerHTML = `${rung(1)}${rung(2)}${rung(3)}<b>${LV[S.level][0]} · ${LV[S.level][1]}</b><span class="dots" aria-label="Uppgift ${S.i + 1} av ${s.n}">${dots}</span>`;
     };
     const setHintBtn = () => { const k = task.hints.length; hintBtn.textContent = hints < k ? `Ledtråd ${hints + 1}/${k}` : 'Inga fler ledtrådar'; hintBtn.disabled = hints >= k; };
@@ -153,8 +153,9 @@ function numPad(host, { label = 'Ditt svar:', max = 6, minus = false } = {}) {
 }
 
 // ---- small drawings ----
-// One palette for all three apps, chosen to be told apart with any colour vision; every colour has a name.
-const COLORS = { blå: '#0072b2', orange: '#e69f00', grön: '#009e73', lila: '#b35c9e', röd: '#d55e00' };
+// One palette for all three apps, chosen to be told apart with any colour vision; every colour has a name,
+// and the name is what a child calls it (#e69f00 reads as yellow, #d55e00 as orange – not orange and red).
+const COLORS = { blå: '#0072b2', gul: '#ecb000', grön: '#009e73', lila: '#b35c9e', orange: '#d55e00' };
 const INK = '#1d2433';
 // A shape in a 100×100 box: cirkel, kvadrat, triangel, stjärna, romb, sexhörning
 function shapePath(kind) {
@@ -180,7 +181,7 @@ function gridSVG(cells, { cls = 'gridfig', mark = null, axis = null, label = 'fi
     out += `<rect x="${c * u + 1}" y="${r * u + 1}" width="${u - 2}" height="${u - 2}" rx="3" fill="${fill}" stroke="${v ? INK : '#c9cfdb'}" stroke-width="${v ? 1.6 : 1}"/>`;
   }
   if (mark) out += `<circle cx="${mark[1] * u + u / 2}" cy="${mark[0] * u + u / 2}" r="3.2" fill="#fff" stroke="${INK}" stroke-width="1"/>`;
-  if (axis === 'v') out += `<line x1="${C * u / 2}" y1="-3" x2="${C * u / 2}" y2="${R * u + 3}" stroke="${COLORS.röd}" stroke-width="2.4" stroke-dasharray="5 3"/>`;
-  if (axis === 'h') out += `<line x1="-3" y1="${R * u / 2}" x2="${C * u + 3}" y2="${R * u / 2}" stroke="${COLORS.röd}" stroke-width="2.4" stroke-dasharray="5 3"/>`;
+  if (axis === 'v') out += `<line x1="${C * u / 2}" y1="-3" x2="${C * u / 2}" y2="${R * u + 3}" stroke="${COLORS.orange}" stroke-width="2.4" stroke-dasharray="5 3"/>`;
+  if (axis === 'h') out += `<line x1="-3" y1="${R * u / 2}" x2="${C * u + 3}" y2="${R * u / 2}" stroke="${COLORS.orange}" stroke-width="2.4" stroke-dasharray="5 3"/>`;
   return `<svg class="${cls}" viewBox="-4 -4 ${C * u + 8} ${R * u + 8}" role="img" aria-label="${label}">${out}</svg>`;
 }
